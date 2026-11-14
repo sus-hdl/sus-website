@@ -119,6 +119,59 @@ module functions_example {
 }
 ```
 
+## Write modifiers on function calls
+
+A standalone call can carry the same write modifiers as an assignment. `reg`, `reg(N)`, `next` and `next(N)` placed in front of a call apply to the valid wire and all arguments. So `reg reg mem.write(addr, data)` adds two pipeline stages on `write`, `addr` and `data`. 
+
+```sus
+module pipelined_write {
+    memory#(T: type bool[20], DEPTH: 32) mem
+    input int#(0..32) addr
+    input bool[20] data
+    
+    action do_write {
+        // Equivalent to writing `reg reg mem.write = do_write`, `reg reg mem.wr_addr = addr`, `reg reg mem.wr_data = data`
+        reg reg mem.write(addr, data)
+    }
+}
+```
+
+### `next` function-based state machines
+
+You can apply the `next` keyword on function calls too. The semantics for this match the semantics for normal `next` writes: The function will be called in the "next" cycle (adjusted for pipeline stages). This means that you can use this syntax to create simple state machines: 
+
+```
+function red_light : int cycles_remaining
+function orange_light : int cycles_remaining
+function green_light : int cycles_remaining
+
+when red_light : int cycles_remaining {
+    when cycles_remaining == 0 {
+        next green_light(255)
+    } else {
+        next red_light(cycles_remainig - 1 mod 256)
+    }
+}
+when orange_light : int cycles_remaining {
+    when cycles_remaining == 0 {
+        next red_light(255)
+    } else {
+        next orange_light(cycles_remainig - 1 mod 15)
+    }
+}
+when green_light : int cycles_remaining {
+    when cycles_remaining == 0 {
+        next orange_light(16)
+    } else {
+        next green_light(cycles_remainig - 1 mod 256)
+    }
+}
+
+action rst {
+    red_light(255)
+}
+```
+
 ## Secondary bindings
 
 You can "re-bind" an existing `action`, `trigger` or `function` by using a *conditional binding*, just like you would for a regular submodule's trigger. Importantly, for any conditional bindings that would write to an output port, you can only bind the outputs exactly once, so as not to conflict. 
