@@ -9,10 +9,6 @@
   --buttonclickcolor:  #1e0f35;
 }
 
-html {
-  overflow-x: hidden;
-}
-
 body {
   font-family: Arial, sans-serif;
   margin: 0;
@@ -21,8 +17,7 @@ body {
   background-color: var(--secondarycolor);
   display: flex;
   flex-direction: column; /* Ensures content and footer are in a column layout */
-  overflow-x: hidden;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 
@@ -115,9 +110,7 @@ footer {
 }
 
 footer p {
-  
   font-size: 14px;
-  margin: 20 0;
 }
 
 footer a {
@@ -478,6 +471,8 @@ pre, code {
 
 .section-item {
   flex: 1 1 48%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 20px;
   background-color: var(--secondarycolor);
   border-radius: 8px;
@@ -493,8 +488,10 @@ pre, code {
 
 .video-container iframe {
   width: 100%;
-  max-width: 50%;
-  height: 50%; 
+  max-width: 560px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
   margin: 0 auto;
   display: block;
 }
@@ -556,6 +553,11 @@ pre, code {
   font-size: 14px;
 }
 
+.installer-code-container pre {
+  min-width: 0;
+  overflow-x: auto;
+}
+
 .installer-code-container {
   position: relative;
   display: flex;
@@ -609,7 +611,6 @@ pre {
   flex-direction: column;
   justify-content: space-between;
   align-items: stretch;
-  align-items: flex-start; 
   gap: 80px;
   padding: 20px;
   max-width: 1200px;
@@ -621,6 +622,7 @@ pre {
 
 
 .example {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   background-color: var(--secondarycolor);
@@ -650,6 +652,7 @@ pre {
 
 .example-description {
   flex: 1;
+  min-width: 0;
   border-left: 5px solid var(--tertiarycolor);
   border-radius: 8px;
   padding: 20px;
@@ -672,6 +675,7 @@ pre {
 
 .example-editor {
   flex: 1;
+  min-width: 0;
   max-width: 50%;
   align-self: stretch; 
   box-sizing: border-box;
@@ -889,11 +893,6 @@ visibility: visible;
 /* Mobile Support */
 @media screen and (max-width: 768px) {
 
-  body {
-    overflow-x: hidden; 
-   
-  }
-
   .desktop-menu {
     display: none;
   }
@@ -934,7 +933,7 @@ visibility: visible;
     flex-direction: column;
     background-color: #1e0f35; 
     position:  absolute; 
-    top: 80%; 
+    top: 100%; 
     left: 0;
     width: 100%; 
     z-index: 1000; 
@@ -1031,16 +1030,37 @@ visibility: visible;
   .code-container  {
     max-width: 100%;
     width: 100%;
-    min-height: 300px;
-    padding: 20 16px;
+    padding: 16px;
     box-sizing: border-box;
     font-size: 12px;
 
   }
 
+  /* Icon + title on one line, description below at full width */
   .feature {
-    padding: 10px;
+    flex-wrap: wrap;
+    padding: 12px 15px;
     font-size: 14px;
+  }
+
+  .feature h3 {
+    flex: 1;
+    margin: 0;
+  }
+
+  .feature p {
+    flex-basis: 100%;
+    margin: 8px 0 0;
+  }
+
+  #core-philosophy {
+    width: auto;
+    padding: 10px;
+  }
+
+  .why-sus {
+    margin: 20px auto;
+    padding: 0;
   }
 
   /* Footer */
@@ -1064,17 +1084,12 @@ visibility: visible;
   }
 
   footer p {
-    font-size: 8px;
-    text-align: center;
-    align-items: center; 
-
+    font-size: 12px;
+    line-height: 1.6;
   }
 
-  footer a {
-    font-size: 10px;
-    text-align: center;
-    align-items: center; 
-    
+  footer img {
+    height: 40px;
   }
 
   .footer-logo img {
@@ -1115,15 +1130,25 @@ visibility: visible;
     flex-direction: column;
   }
 
-  .example-editor, .example-description {
-    flex: 1;
-    min-height: 300px; 
+  .example {
+    padding: 0;
+  }
+
+  .example-editor, .example-description,
+  .example-editor.small, .example-description.small,
+  .example-editor.large, .example-description.large,
+  .example-editor.xtra-large, .example-description.xtra-large {
+    flex: 1 1 auto;
+    min-height: 0;
     max-width: 100%;
     width: 100%;
-    min-height: 300px;
-    padding: 20 16px;
+    padding: 16px;
     box-sizing: border-box;
     font-size: 12px;
+  }
+
+  .example-container img {
+    margin-top: 20px;
   }
 
   /* Community & Getting Started Sections */
@@ -1148,15 +1173,7 @@ visibility: visible;
   .section-item {
     width: 100%;
     margin-bottom: 20px;
-  }
-
-  .section-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    margin-top: 20px;
-    color: #ffffff;
+    padding: 10px;
   }
   
 }
