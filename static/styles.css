@@ -1177,3 +1177,57 @@ visibility: visible;
   }
   
 }
+/* Feature cards: title above explanation */
+.feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feature-text h3,
+.feature-text p {
+  margin: 0;
+}
+
+/* Example descriptions: regular flowing text */
+.example-description {
+  display: block;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.example-description p,
+.example-description ul {
+  margin: 0 0 12px 0;
+}
+
+.example-description ul {
+  padding-left: 20px;
+}
+
+.example-description h3 {
+  color: #d7acff;
+  font-size: 18px;
+  margin: 20px 0 6px 0;
+}
+
+.example-description code {
+  font-family: monospace;
+  font-size: 0.95em;
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.example-description a {
+  color: #d7acff;
+}
+
+.example-description a:hover {
+  color: #ffffff;
+}
+
+.example-description img {
+  display: block;
+  margin-top: 20px;
+}
