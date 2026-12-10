@@ -6,6 +6,6 @@ The one restriction SUS does impose over Verilog and VHDL is that it requires th
 There are three main features that set SUS apart from the rest: 
 - Generative Variables and Types can be freely combined. Any "Dependent Types" headaches that are caused by this are sidestepped by doing the main type checking after instantiation. 
 - Easy Pipelining through an orthogonal language construct called "Latency Counting". 'Orthogonal' means that adding pipeline registers does not interfere with other language features such as generative or conditional code. 
-- Separation of pipelines with interfaces. This keeps the user from accidentally crossing signals that have no logical relationship. At this level Clock Domain Crossings are implemented.
+- Separation of pipelines with [Latency Domains](../docs/latency_counting/domains.md). This keeps the user from accidentally crossing signals that have no logical relationship. At this level Clock Domain Crossings are implemented.
 
 Finally, an important consideration of SUS is the user interface. SUS comes with a VSCode IDE plugin that allows the copiler to be used fully in-IDE. Compiling, typechecking and instantiation is done as the user writes code, leading to a very tight development feedback loop. 

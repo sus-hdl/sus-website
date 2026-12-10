@@ -4,3 +4,6 @@
 - A built-in syntax for pipelining that does not impose structural constraints
 - In-IDE compilation errors & warnings
 - Metaprogramming for hardware generation
+- Type safety with Bounded Integers
+- Multi-Clock modules
+- Syntactic sugar for common constructs like valid signals, resets and submodule communication

@@ -55,33 +55,34 @@
           <span class="feature-icon">💡</span>
           <h3>Powerful Metaprogramming</h3>
           <p>
-            SUS allows compile-time code execution to generate LUTs
+            Compile-time <code>if</code>, <code>for</code> and <code>while</code> are executed when a module is instantiated, and are no longer present in the generated hardware.
           </p>
         </div>
       </div>
     <div class="code-container">
   <pre>
-    <span class="keyword">module</span> <span class="hdl-module">tree_add</span> <span class="operator">#(</span><span class="type">int</span> <span class="variable">WIDTH</span><span class="operator">)</span> {<br>
-    &nbsp;&nbsp;<span class="keyword">input</span> <span class="type">int</span>[<span class="variable">WIDTH</span>] <span class="in-out-variable">values</span><br>
+    <span class="keyword">module</span> <span class="hdl-module">tree_add</span> <span class="operator">#(</span><span class="type">int</span> <span class="variable">WIDTH</span>, <span class="type">int</span> <span class="variable">FROM</span>, <span class="type">int</span> <span class="variable">TO</span><span class="operator">)</span> {<br>
+    &nbsp;&nbsp;<span class="keyword">input</span> <span class="type">int</span>#(<span class="variable">FROM</span>, <span class="variable">TO</span>)[<span class="variable">WIDTH</span>] <span class="in-out-variable">values</span><br>
     &nbsp;&nbsp;<span class="keyword">output</span> <span class="type">int</span> <span class="in-out-variable">sum</span><br><br>
 
     &nbsp;&nbsp;<span class="keyword">if</span> <span class="variable">WIDTH</span> <span class="operator">==</span> <span class="number">1</span> {<br>
     &nbsp;&nbsp;&nbsp;&nbsp;<span class="in-out-variable">sum</span> <span class="operator">=</span> <span class="in-out-variable">values</span>[<span class="number">0</span>]<br>
     &nbsp;&nbsp;} <span class="keyword">else</span> {<br>
     &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">gen</span> <span class="type">int</span> <span class="variable">HALF_WIDTH</span> <span class="operator">=</span> <span class="variable">WIDTH</span> / <span class="number">2</span><br>
-    &nbsp;&nbsp;&nbsp;&nbsp;<span class="hdl-module">tree_add</span> <span class="operator">#(</span><span class="variable">WIDTH</span>: <span class="variable">HALF_WIDTH</span><span class="operator">)</span> <span class="hdl-module">left</span><br>
-    &nbsp;&nbsp;&nbsp;&nbsp;<span class="hdl-module">tree_add</span> <span class="operator">#(</span><span class="variable">WIDTH</span>: <span class="variable">HALF_WIDTH</span><span class="operator">)</span> <span class="hdl-module">right</span><br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="hdl-module">tree_add</span> <span class="operator">#(</span><span class="variable">WIDTH</span>: <span class="variable">HALF_WIDTH</span>, <span class="variable">FROM</span>, <span class="variable">TO</span><span class="operator">)</span> <span class="hdl-module">left</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="hdl-module">tree_add</span> <span class="operator">#(</span><span class="variable">WIDTH</span>: <span class="variable">HALF_WIDTH</span>, <span class="variable">FROM</span>, <span class="variable">TO</span><span class="operator">)</span> <span class="hdl-module">right</span><br><br>
 
-    &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">for</span> <span class="type">int</span> <span class="variable">i</span> <span class="keyword">in</span> <span class="number">0..</span><span class="variable">HALF_WIDTH</span>{<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">for</span> <span class="type">int</span> <span class="variable">i</span> <span class="keyword">in</span> <span class="number">0..</span><span class="variable">HALF_WIDTH</span> {<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hdl-module">left</span>.<span class="in-out-variable">values</span>[<span class="variable">i</span>] <span class="operator">=</span> <span class="in-out-variable">values</span>[<span class="variable">i</span>]<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hdl-module">right</span>.<span class="in-out-variable">values</span>[<span class="variable">i</span>] <span class="operator">=</span> <span class="in-out-variable">values</span>[<span class="variable">i</span>+<span class="variable">HALF_WIDTH</span>]<br>
     &nbsp;&nbsp;&nbsp;&nbsp;}<br><br>
 
-    &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> <span class="variable">WIDTH</span> % <span class="number">2</span> <span class="operator">==</span> <span class="number">0</span> {<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> <span class="variable">WIDTH</span> <span class="keyword">mod</span> <span class="number">2</span> <span class="operator">==</span> <span class="number">0</span> {<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="reg-state-inital">reg</span> <span class="in-out-variable">sum</span> <span class="operator">=</span> <span class="hdl-module">left</span>.<span class="in-out-variable">sum</span> <span class="operator">+</span> <span class="hdl-module">right</span>.<span class="in-out-variable">sum</span><br>
     &nbsp;&nbsp;&nbsp;&nbsp;} <span class="keyword">else</span> {<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="reg-state-inital">reg</span> <span class="in-out-variable">sum</span> <span class="operator">=</span> <span class="hdl-module">left</span>.<span class="in-out-variable">sum</span> <span class="operator">+</span> <span class="hdl-module">right</span>.<span class="in-out-variable">sum</span> <span class="operator">+</span> <span class="in-out-variable">values</span>[<span class="variable">WIDTH</span> - <span class="number">1</span>]<br>
     &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+    &nbsp;&nbsp;}<br>
     }
   </pre>
 </div>
@@ -111,12 +112,13 @@
         <button class="accordion-header">Main Features of SUS</button>
         <div class="accordion-content">
           <ul>
-            <li><strong>Generative Variables and Types:</strong> Can be freely combined, sidestepping any "Dependent
-              Types" headaches.</li>
-            <li><strong>Easy Pipelining:</strong> Achieved through an orthogonal construct called "Latency Counting"
-              that doesn't interfere with other features.</li>
-            <li><strong>Separation of Pipelines:</strong> Using interfaces to prevent crossing signals without logical
-              relationship.</li>
+            <li><strong>Generative Variables and Types:</strong> Can be freely combined. Any "Dependent Types" headaches
+              that are caused by this are sidestepped by doing the main type checking after instantiation.</li>
+            <li><strong>Easy Pipelining:</strong> Through an orthogonal language construct called "Latency Counting".
+              'Orthogonal' means that adding pipeline registers does not interfere with other language features such as
+              generative or conditional code.</li>
+            <li><strong>Separation of Pipelines:</strong> Latency Domains are a way of splitting up temporally unrelated
+              wires. This keeps the user from accidentally crossing signals that have no logical relationship.</li>
           </ul>
         </div>
       </div>
@@ -131,6 +133,9 @@
             <li>A built-in syntax for pipelining that does not impose structural constraints</li>
             <li>In-IDE compilation errors & warnings</li>
             <li>Metaprogramming for hardware generation</li>
+            <li>Type safety with Bounded Integers</li>
+            <li>Multi-Clock modules</li>
+            <li>Syntactic sugar for common constructs like valid signals, resets and submodule communication</li>
           </ul>
         </div>
       </div>
@@ -140,10 +145,7 @@
         <button class="accordion-header">Planned Features</button>
         <div class="accordion-content">
           <ul>
-            <li>Type safety with Bounded Integers</li>
-            <li>Multi-Clock modules</li>
             <li>Formal Verification Integration</li>
-            <li>Syntactic sugar for common constructs like valid signals, resets and submodule communication</li>
             <li>Moving some timing constraints to the source file</li>
           </ul>
         </div>
