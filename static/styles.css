@@ -1240,3 +1240,63 @@ visibility: visible;
 .btn-icon {
   margin-right: 10px;
 }
+
+/* "Read the paper" block on the home page */
+#paper {
+  width: 70%;
+  margin: 40px auto;
+  padding: 30px;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-left: 5px solid var(--tertiarycolor);
+  border-radius: 8px;
+  text-align: center;
+  color: #ffffff;
+}
+
+#paper h2 {
+  color: #ffffff;
+  font-size: 28px;
+  margin: 0 0 10px 0;
+}
+
+#paper .paper-title {
+  color: #d7acff;
+  font-size: 24px;
+  margin: 0 0 6px 0;
+}
+
+#paper .paper-authors {
+  font-style: italic;
+  margin: 0 0 16px 0;
+}
+
+#paper .paper-abstract {
+  max-width: 800px;
+  margin: 0 auto 24px auto;
+  line-height: 1.6;
+  text-align: left;
+}
+
+#paper .btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #412173;
+  padding: 12px 24px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+#paper .btn:hover {
+  background-color: var(--buttonhovercolor);
+}
+
+@media (max-width: 768px) {
+  #paper {
+    width: 100%;
+    padding: 20px 15px;
+  }
+}
