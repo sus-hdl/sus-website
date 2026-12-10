@@ -717,6 +717,10 @@ pre {
     font-size: 14px;
     color: #ffcc00;
     display: inline-block; 
+    /* Keep the arrow out of the text flow, so it doesn't shift the code's alignment */
+    position: absolute;
+    right: 100%;
+    margin-right: 2px;
     animation: move-left 1.5s infinite alternate ease-in-out;
   }
   @keyframes move-left {
